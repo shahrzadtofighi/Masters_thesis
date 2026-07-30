@@ -1,9 +1,6 @@
-# Masters_thesis
 # Physical Basis of the Membrane-Perturbing Activity of Antimicrobial Peptides in Bacterial Outer and Inner Membranes
 
 MATLAB code and supporting files for the MSc thesis of **Shahrzad Tofighi**, completed at the **University of Waterloo** in 2026.
-
-> **Repository status:** The reproducibility package is currently being organized and validated.
 
 ## Overview
 
@@ -11,77 +8,82 @@ This repository contains the computational models, numerical calculations, and f
 
 The research examines how antimicrobial peptide properties, ionic conditions, and bacterial cell density affect the predicted minimum inhibitory concentration at the two principal membrane barriers of Gram-negative bacteria.
 
-The repository covers three computational components:
+The repository contains three computational components:
 
-1. **Outer-membrane model:** peptide binding at the charged lipopolysaccharide interface and within the LPS brush.
-2. **Cytoplasmic-membrane model:** surface-bound and inserted peptide populations in an anionic phospholipid membrane.
-3. **Model-experiment comparison:** comparison of LL-37 predictions with experimental whole-cell MIC measurements.
+1. **Outer-membrane model:** calculations describing antimicrobial peptide interactions with the lipopolysaccharide-containing outer membrane.
+2. **Cytoplasmic-membrane model:** calculations describing surface-bound and inserted peptides at the cytoplasmic membrane.
+3. **Model-experiment comparison:** comparison of LL-37 model predictions with experimental whole-cell MIC measurements.
+
+Detailed descriptions of the models, assumptions, and theoretical framework are provided in the thesis and associated publications.
 
 ## Repository Structure
 
 ```text
-src/        Reusable model and numerical functions
-scripts/    Scripts associated with thesis chapters, figures, and tables
+src/
+├── outer_membrane/
+│   ├── protegrin/
+│   └── magainin_ll37/
+└── cytoplasmic_membrane/
+
+scripts/
+├── chapter2/
+│   ├── protegrin/
+│   └── magainin_ll37/
+├── chapter3/
+└── chapter4/
+
 data/       Experimental and derived numerical data
 results/    Reference and newly generated outputs
 docs/       Figure mapping, parameters, and reproducibility documentation
-tests/      Numerical and consistency tests
 ```
 
-The top-level `startup.m` file configures the required MATLAB paths. The final `reproduce_all.m` workflow will reproduce the computational thesis results after all scripts have been validated.
+The Protegrin outer-membrane model is kept separate from the Magainin II and LL-37 model because it uses a different peptide geometry. Each set of scripts should therefore be used with its corresponding model functions.
 
 ## Thesis Results Covered
 
-| Thesis section | Reproduction target | Location |
+| Thesis section | Computational results | Location |
 |---|---|---|
-| Chapter 2: Outer Membrane Model | Figures 2.1-2.6 | `scripts/chapter2/` |
-| Chapter 3: Cytoplasmic Membrane Model | Figures 3.2-3.6 | `scripts/chapter3/` |
-| Chapter 4: Model-Experiment Comparison | Figures 4.1-4.2 | `scripts/chapter4/` |
-| Chapter 4: Numerical Results | Tables 4.1-4.2 | `scripts/chapter4/` |
+| Chapter 2: Outer-Membrane Model | Figures 2.1–2.6 | `scripts/chapter2/` |
+| Chapter 3: Cytoplasmic-Membrane Model | Figures 3.2–3.6 | `scripts/chapter3/` |
+| Chapter 4: Model-Experiment Comparison | Figures 4.1–4.2 | `scripts/chapter4/` |
 
-Conceptual and literature-based figures that were not generated computationally are not treated as reproduction targets.
+
+Reference PDF versions of the submitted thesis figures will be stored under `results/reference/`. Outputs produced by the MATLAB scripts will be stored separately under `results/generated/`.
 
 ## Software Requirements
 
 The calculations described in the thesis were developed using:
 
 - MATLAB R2025a
-- MATLAB Optimization Toolbox for constrained minimization with `fmincon`
+- MATLAB Optimization Toolbox for constrained minimization using `fmincon`
 
-The final tested MATLAB version and any additional dependencies will be documented after validation.
-
-## Reproducing the Results
-
-After the repository assembly and validation are complete, the intended MATLAB workflow will be:
-
-```matlab
-startup
-reproduce_all
-```
-
-Individual figures and tables will also be reproducible using the corresponding entry points under `scripts/`.
+Additional information about MATLAB versions and numerical settings will be documented as the code is validated.
 
 ## Data Availability
 
-The experimental LL-37 MIC measurements used in Chapter 4 were provided by the laboratory of Professor Sattar Taheri-Araghi. Only data authorized for public release will be included in `data/experimental/`.
+The experimental LL-37 MIC measurements used in Chapter 4 were provided by the laboratory of Professor Sattar Taheri-Araghi.
 
-Derived numerical data produced by the models will be stored separately in `data/derived/` or generated through the reproduction scripts.
+Only experimental data authorized for public release will be included in `data/experimental/`. Derived numerical data produced by the models will be stored separately in `data/derived/` or generated through the MATLAB scripts.
 
 ## Citation
 
-Citation information will be provided through the repository's `CITATION.cff` file. A versioned archival citation and DOI may be added when the validated thesis release is published.
+Citation information is provided through the repository's `CITATION.cff` file. 
 
 ## Acknowledgements
 
-This research was completed under the supervision of Professor Bae-Yeun Ha at the University of Waterloo. The theoretical framework builds on previously published membrane-selectivity and LPS-brush models cited in the thesis.
+This research was completed under the supervision of Professor Bae-Yeun Ha at the University of Waterloo.
+
+The theoretical framework builds on previously published paper cited in the thesis.
 
 Experimental LL-37 measurements used for the model comparison were provided by the laboratory of Professor Sattar Taheri-Araghi.
 
 ## License
 
-A software license will be added before the first public release after code ownership and redistribution permissions have been confirmed.
+A software license will be added after code ownership and redistribution permissions have been confirmed.
+
+Until a license is added, the repository contents may be viewed and cited but should not be redistributed or reused without permission.
 
 ## Author
 
 **Shahrzad Tofighi**  
-MSc Physics, University of Waterloo  
+MSc Physics, University of Waterloo
