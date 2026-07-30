@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "MATLAB code for Physical Basis of the Membrane-Perturbing Activity of Antimicrobial Peptides in Bacterial Outer and Inner Membranes"
+authors:
+  - family-names: "Tofighi"
+    given-names: "Shahrzad"
+    affiliation: "University of Waterloo"
+abstract: >-
+  MATLAB implementations of thermodynamic models describing antimicrobial
+  peptide activity at the outer and cytoplasmic membranes of Gram-negative
+  bacteria. The repository accompanies an MSc thesis completed at the
+  University of Waterloo in 2026.
+repository-code: "https://github.com/shahrzadtofighi/Masters_thesis"
+url: "https://github.com/shahrzadtofighi/Masters_thesis"
+keywords:
+  - "antimicrobial peptides"
+  - "membrane biophysics"
+  - "thermodynamic modeling"
+  - "lipopolysaccharide"
+  - "Gram-negative bacteria"
+  - "minimum inhibitory concentration"
+  - "MATLAB"
+  - "reproducible research"
